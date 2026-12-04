@@ -28,10 +28,9 @@ jobs:
 
       - name: Find project folder
         run: |
-          PROJECT_DIR=$(find extracted -name settings.gradle -o -name settings.gradle.kts | head -n 1 | xargs dirname)
+          PROJECT_DIR=$(find extracted \( -name settings.gradle -o -name settings.gradle.kts \) | head -n 1 | xargs dirname)
           echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
 
-      
       - name: Align Java and Kotlin targets
         run: |
           python3 - <<'PY'
@@ -83,4 +82,13 @@ jobs:
           p.write_text(s)
           print("Updated:", p)
           PY
-        
+
+      - name: Build APK
+        run: gradle -p "$PROJECT_DIR" assembleDebug
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: THE-CHANGE-MAKERS-DSP-APK
+          path: extracted/**/app/build/outputs/apk/debug/*.apk
+          if-no-files-found: error

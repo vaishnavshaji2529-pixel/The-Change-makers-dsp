@@ -31,7 +31,7 @@ jobs:
           PROJECT_DIR=$(find extracted -name settings.gradle -o -name settings.gradle.kts | head -n 1 | xargs dirname)
           echo "PROJECT_DIR=$PROJECT_DIR" >> $GITHUB_ENV
 
-      -
+      
       - name: Align Java and Kotlin targets
         run: |
           python3 - <<'PY'
